@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TechStore — магазин гаджетов{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'techshop/css/styles.css' %}">
+</head>
+<body class="layout">
+
+<header class="header">
+    <div class="container header__inner">
+        <a href="{% url 'techshop:product_list' %}" class="logo">
+            <span class="logo__icon">TS</span>
+            <span class="logo__text">TechStore</span>
+        </a>
+
+        <nav class="nav">
+            <a href="{% url 'techshop:product_list' %}" class="nav__link">Каталог</a>
+            <a href="{% url 'techshop:cart' %}" class="nav__link">Корзина</a>
+        </nav>
+
+        <div class="header__badge">
+            Maliev Nikita
+        </div>
+    </div>
+</header>
+
+<main class="main">
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <span>© 2025 TechStore. Учебный интернет-магазин гаджетов.</span>
+        <span>Разработано для дипломного проекта по основам Web-программирования.</span>
+    </div>
+</footer>
+
+</body>
+</html>

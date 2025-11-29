@@ -1,0 +1,65 @@
+{% extends "techshop/base.html" %}
+
+{% block title %}Корзина — TechStore{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1 class="page-title">Корзина</h1>
+    <p class="page-subtitle">
+        Здесь отображаются добавленные товары и итоговая сумма.
+    </p>
+</section>
+
+<section class="cart card">
+    {% if items %}
+        <ul class="cart-list">
+            {% for item in items %}
+                <li class="cart-item">
+                    <div class="cart-item__info">
+                        <div class="cart-item__name">{{ item.product.name }}</div>
+                        {% if item.product.brand %}
+                            <div class="cart-item__brand">{{ item.product.brand }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-item__meta">
+                        <span class="cart-item__qty">× {{ item.quantity }}</span>
+                        <span class="cart-item__price">{{ item.product.price }} ₽</span>
+                        <span class="cart-item__total">{{ item.line_total }} ₽</span>
+
+                        <form action="{% url 'techshop:remove_from_cart' item.product.id %}"
+                              method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm">
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="cart-summary">
+            <div class="cart-summary__label">Итого:</div>
+            <div class="cart-summary__value">{{ total }} ₽</div>
+        </div>
+
+        <div class="cart-actions">
+            <form method="post" action="{% url 'techshop:clear_cart' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline">
+                    Очистить корзину
+                </button>
+            </form>
+
+            <button type="button" class="btn btn-primary">
+                Оформить заказ (демо)
+            </button>
+        </div>
+    {% else %}
+        <p class="empty-text">
+            В корзине пока пусто. Добавь товары из каталога.
+        </p>
+    {% endif %}
+</section>
+{% endblock %}

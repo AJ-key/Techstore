@@ -1,0 +1,63 @@
+{% extends "techshop/base.html" %}
+
+{% block title %}{{ product.name }} — TechStore{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="product-detail__media card">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail__image">
+        {% else %}
+            <div class="product-detail__placeholder">Фото появится позже</div>
+        {% endif %}
+    </div>
+
+    <div class="product-detail__info card">
+        <h1 class="product-detail__title">{{ product.name }}</h1>
+
+        {% if product.brand %}
+            <p class="product-detail__brand">Бренд: {{ product.brand }}</p>
+        {% endif %}
+
+        <p class="product-detail__category">
+            Категория: {{ product.get_category_display }}
+        </p>
+
+        <p class="product-detail__price">{{ product.price }} ₽</p>
+
+        {% if product.stock > 0 %}
+            <p class="product-detail__stock product-detail__stock--ok">
+                В наличии: {{ product.stock }} шт.
+            </p>
+        {% else %}
+            <p class="product-detail__stock product-detail__stock--out">
+                Нет в наличии
+            </p>
+        {% endif %}
+
+        {% if product.description %}
+            <div class="product-detail__description">
+                <h2>Описание</h2>
+                <p>{{ product.description }}</p>
+            </div>
+        {% endif %}
+
+        <div class="product-detail__actions">
+            <a href="{% url 'techshop:product_list' %}" class="btn btn-outline">
+                ← Вернуться в каталог
+            </a>
+
+            {% if product.stock > 0 %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.quantity.label_tag }}
+                    {{ form.quantity }}
+                    <button type="submit" class="btn btn-primary">
+                        Добавить в корзину
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "techshop/base.html" %}
+
+{% block title %}Каталог гаджетов — TechStore{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1 class="page-title">Каталог гаджетов</h1>
+    <p class="page-subtitle">
+        Смартфоны, ноутбуки и аксессуары. Добавляйте товары в корзину и проверяйте сумму заказа.
+    </p>
+</section>
+
+{% if phones %}
+<section class="category">
+    <header class="category__header">
+        <h2 class="category__title">Смартфоны</h2>
+        <p class="category__subtitle">Актуальные модели популярных брендов.</p>
+    </header>
+    <div class="products-grid">
+        {% for product in phones %}
+            <article class="product-card">
+                <a href="{% url 'techshop:product_detail' product.pk %}" class="product-card__image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="product-card__placeholder">Нет фото</div>
+                    {% endif %}
+                </a>
+                <div class="product-card__body">
+                    <h3 class="product-card__name">{{ product.name }}</h3>
+                    {% if product.brand %}
+                        <p class="product-card__brand">{{ product.brand }}</p>
+                    {% endif %}
+                    {% if product.description %}
+                        <p class="product-card__description">
+                            {{ product.description|truncatechars:80 }}
+                        </p>
+                    {% endif %}
+                    <div class="product-card__meta">
+                        <span class="product-card__price">{{ product.price }} ₽</span>
+                        {% if product.stock > 0 %}
+                            <span class="product-card__stock">В наличии: {{ product.stock }} шт.</span>
+                        {% else %}
+                            <span class="product-card__stock product-card__stock--out">Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-card__actions">
+                        <form method="post" action="{% url 'techshop:add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary">В корзину</button>
+                        </form>
+                        <a href="{% url 'techshop:product_detail' product.pk %}" class="btn btn-outline">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if laptops %}
+<section class="category">
+    <header class="category__header">
+        <h2 class="category__title">Ноутбуки</h2>
+        <p class="category__subtitle">Для работы, учёбы и игр.</p>
+    </header>
+    <div class="products-grid">
+        {% for product in laptops %}
+            <article class="product-card">
+                <a href="{% url 'techshop:product_detail' product.pk %}" class="product-card__image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="product-card__placeholder">Нет фото</div>
+                    {% endif %}
+                </a>
+                <div class="product-card__body">
+                    <h3 class="product-card__name">{{ product.name }}</h3>
+                    {% if product.brand %}
+                        <p class="product-card__brand">{{ product.brand }}</p>
+                    {% endif %}
+                    <div class="product-card__meta">
+                        <span class="product-card__price">{{ product.price }} ₽</span>
+                        {% if product.stock > 0 %}
+                            <span class="product-card__stock">В наличии: {{ product.stock }} шт.</span>
+                        {% else %}
+                            <span class="product-card__stock product-card__stock--out">Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-card__actions">
+                        <form method="post" action="{% url 'techshop:add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary">В корзину</button>
+                        </form>
+                        <a href="{% url 'techshop:product_detail' product.pk %}" class="btn btn-outline">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if accessories %}
+<section class="category">
+    <header class="category__header">
+        <h2 class="category__title">Аксессуары</h2>
+        <p class="category__subtitle">Наушники, зарядные устройства и другие полезные мелочи.</p>
+    </header>
+    <div class="products-grid">
+        {% for product in accessories %}
+            <article class="product-card">
+                <a href="{% url 'techshop:product_detail' product.pk %}" class="product-card__image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="product-card__placeholder">Нет фото</div>
+                    {% endif %}
+                </a>
+                <div class="product-card__body">
+                    <h3 class="product-card__name">{{ product.name }}</h3>
+                    {% if product.brand %}
+                        <p class="product-card__brand">{{ product.brand }}</p>
+                    {% endif %}
+                    <div class="product-card__meta">
+                        <span class="product-card__price">{{ product.price }} ₽</span>
+                        {% if product.stock > 0 %}
+                            <span class="product-card__stock">В наличии: {{ product.stock }} шт.</span>
+                        {% else %}
+                            <span class="product-card__stock product-card__stock--out">Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-card__actions">
+                        <form method="post" action="{% url 'techshop:add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary">В корзину</button>
+                        </form>
+                        <a href="{% url 'techshop:product_detail' product.pk %}" class="btn btn-outline">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if not phones and not laptops and not accessories %}
+<p class="empty-text">
+    В каталоге пока нет товаров. Добавь хотя бы один товар через админ-панель.
+</p>
+{% endif %}
+{% endblock %}
